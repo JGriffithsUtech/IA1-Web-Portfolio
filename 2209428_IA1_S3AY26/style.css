@@ -1,0 +1,199 @@
+/*
+Name: Jonathan Griffiths
+ID: 2209428
+Day/Time of class: Wednesday 5pm
+Module: CIT2011
+Assignment: Individual Assignment 1
+*/
+
+/* Variables such as colours and fonts applied and stored to be used throughout the CSS file */
+
+:root {
+    --background-color: #303030;
+    --header-color: #1269cc;
+    --accent-color: #51eefc;
+    --secondary-color: #6d9ac7;
+    --text-color: #ffffff;
+    --card-color: #454545;
+    --heading-font: 'Georgia', serif;
+    --font-family: 'Arial', sans-serif;
+    --font-size-base: 16px;
+    --border-radius: 5px;
+}
+
+h2, h3 {
+    font-family: var(--heading-font);
+}
+
+/* Sets the page background color, text colour and font for every linked page */
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-size: var(--font-size-base);
+    font-family: var(--font-family);
+    margin: 0;
+    padding: 0;
+}
+
+/*Big, bold header */
+header{
+    background-color: var(--header-color);
+    padding: 30px 10px;
+    text-align: center;
+}
+
+/* Increases the site title text size and adds space below it 
+before the nav*/
+header h1 {
+    font-size: 40px;
+    margin: 0 0 16px 0;
+}
+
+/* Class selector that styles every section heading the same way across all pages */
+.section-title {
+    color: var(--accent-color);
+    border-bottom: 2px solid var(--header-color);
+    padding-bottom: 5px;
+}
+
+/* ID selector which targets only the #about section since an id is unique to one element */
+#about {
+    border-top: 3px solid var(--accent-color);
+}
+
+/* Makes the profile photo a fixed size and circular shape */
+img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Groups the logo and title next to each other, centered */
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Overrides the default img size and keeps the logo small and square */
+.logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 0;
+}
+
+/*Lines up the photo and button next to each other, centered vertically*/
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px; /* space between photo and button */
+}
+
+/*Grid container for demagraphic info*/
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+/*Each info pair styled as its own small block inside the grid */
+.info-item{
+    background-color: var(--card-color);
+    padding: 10px;
+    border: 1px solid var(--secondary-color);
+    border-radius: var(--border-radius);
+}
+
+/*Styles every section as a card with padding, margin and border*/
+section {
+    background-color: var(--card-color);
+    padding: 15px;
+    margin: 20px;
+    border: 1px solid var(--secondary-color);
+    border-radius: var(--border-radius);
+    box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);
+}
+
+/*Pseudo-class 1: changes section border colour when the mouse hovers over it */
+section:hover {
+    border-color: var(--accent-color);
+}
+
+/*Styles the nav bar background and spacing */
+nav {
+    background-color: var(--header-color);
+    padding: 10px;
+    text-align: center;
+}
+
+/*Styles each nav link to look like a button */
+nav a {
+    color: var(--text-color);
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 16px;
+    margin: 0 5px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--secondary-color);
+    /* Transition makes the hover effect change smoothly instead of snapping instantly */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/*Pseudo-class 2: changes nav link colours smoothly when hovered, using the transition above */
+nav a:hover {
+    background-color: var(--accent-color);
+    color: var(--background-color);
+}
+
+/*Resuable button-style link with same bordered pattern as nav a*/
+.btn-link {
+    display: inline-block;
+    color: var(--accent-color);
+    text-decoration: none;
+    padding: 8px 16px;
+    border: 1px solid var(--accent-color);
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/*Fills the button with colour and flips the text colour when hovered*/
+.btn-link:hover {
+    background-color: var(--accent-color);
+    color: var(--background-color);
+}
+
+/* Dark blue bar at the bottom matching the header, with centered copyright text */
+footer {
+    background-color: var(--header-color);
+    color: var(--text-color);
+    text-align: center;
+    padding: 15px;
+}
+
+/*Mobile styles - applies when the screen is 600px wide or smaller*/
+@media only screen and (max-width: 600px) {
+    nav a {
+        display: block;
+        margin: 5px 0;
+    }
+/* Shrinks the logo further on small screens */
+    .logo {
+        width: 35px;
+        height: 35px;
+    }
+}
+
+/*Desktop styles - applies when the screen is 950px wide or larger*/
+@media only screen and (min-width: 950px) {
+    main {
+        max-width: 900px;
+        margin: auto;
+    }
+
+    /*Switches demographic info to 2 columns once the screen is wide enough */
+    .info-grid{
+        grid-template-columns: 1fr 1fr;
+    }
+}
