@@ -21,11 +21,12 @@ Assignment: Individual Assignment 1
     --border-radius: 5px;
 }
 
+/* Type selector applying the heading font to all h2 and h3 elements */
 h2, h3 {
     font-family: var(--heading-font);
 }
 
-/* Sets the page background color, text colour and font for every linked page */
+/* Sets the page background color, text colour and font for every linked page and stretches the page to fill the screen height */
 body {
     background-color: var(--background-color);
     color: var(--text-color);
@@ -33,6 +34,14 @@ body {
     font-family: var(--font-family);
     margin: 0;
     padding: 0;
+    display: flex;            /* arranges header, main, and footer */
+    flex-direction: column;   /* stacks them top to bottom */
+    min-height: 100vh;        /* fills the full screen height */
+}
+
+/* Fills empty space so the footer sits at the bottom */
+main {
+    flex: 1;
 }
 
 /*Big, bold header */
@@ -162,6 +171,18 @@ nav a:hover {
 .btn-link:hover {
     background-color: var(--accent-color);
     color: var(--background-color);
+}
+
+/* Sets the table to fill the section width */
+table {
+    width: 100%;
+}
+
+/* Adds borders and spacing to table headers and cells */
+th, td {
+    border: 1px solid var(--secondary-color);
+    padding: 8px;
+    text-align: left;
 }
 
 /* Dark blue bar at the bottom matching the header, with centered copyright text */
